@@ -5,9 +5,15 @@
   "type": "commonjs",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/esm/index.js",
+      "require": "./dist/index.js"
+    }
+  },
   "files": ["dist"],
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && tsc -p tsconfig.esm.json && node -e \"require('node:fs').copyFileSync('esm-package.json', 'dist/esm/package.json')\"",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
